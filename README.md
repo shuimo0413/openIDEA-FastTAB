@@ -1,5 +1,9 @@
 # FastTAB for OpenIDEA
 
+<p align="center">
+  <img src="logo.png" alt="FastTAB logo" width="160" />
+</p>
+
 轻量 **FIM**（Fill-In-the-Middle）灰色幽灵行内补全。Version **0.1.0**，需要 OpenIDEA **plugin API ^1.19**（`fetch_stream` / SSE）。
 
 只走 Completions：`prompt` + `suffix` → `/completions`。Endpoint、Model、API Key 均由你在设置里填写。

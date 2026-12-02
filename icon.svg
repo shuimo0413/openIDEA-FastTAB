@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="FastTAB">
+  <!-- Soft shadow -->
+  <g fill="#000000" opacity="0.12" fill-rule="evenodd" transform="translate(1.5 2)">
+    <path d="M28 32 L8 64 L28 96 L37 87 L22 64 L37 41 Z"/>
+    <path d="M44 96 L60 32 L76 96 H67 L64 82 H52 L49 96 Z M55 72 L60 52 L65 72 Z"/>
+    <path d="M82 32 H96 V40 H91 V88 H96 V96 H82 V88 H87 V40 H82 Z"/>
+    <path d="M106 32 L124 64 L106 96 L98 87 L112 64 L98 41 Z"/>
+  </g>
+  <g fill="#111111" fill-rule="evenodd">
+    <!-- < -->
+    <path d="M28 32 L8 64 L28 96 L37 87 L22 64 L37 41 Z"/>
+    <!-- A -->
+    <path d="M44 96 L60 32 L76 96 H67 L64 82 H52 L49 96 Z M55 72 L60 52 L65 72 Z"/>
+    <!-- I -->
+    <path d="M82 32 H96 V40 H91 V88 H96 V96 H82 V88 H87 V40 H82 Z"/>
+    <!-- > -->
+    <path d="M106 32 L124 64 L106 96 L98 87 L112 64 L98 41 Z"/>
+  </g>
+</svg>

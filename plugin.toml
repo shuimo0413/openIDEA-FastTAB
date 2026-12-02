@@ -6,7 +6,10 @@ authors = ["fastTABforOPENIDEA"]
 license = "Apache-2.0"
 change-notes = "0.1.0 - FIM-only：无厂商预设；用户在设置页自行配置 Endpoint、Model 与 Secrets 中的 API Key。"
 categories = ["ai"]
+icon = "icon.svg"
+icon-dark = "icon-dark.svg"
 # Host plugin API, not the Rust SDK release version. fetch_stream/SSE requires API 1.19.
+# icon requires API >= 1.2; this package already targets ^1.19.
 engines.openidea = "^1.19"
 wasm = "dist/plugin.wasm"
 # Provider also loads on first inline-completion call; on-language keeps the instance warm while editing.
