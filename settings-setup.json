@@ -1,0 +1,11 @@
+{
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "title": "启用灰色幽灵补全",
+      "description": "FIM（Fill-In-the-Middle）会用光标前后代码填中间。上手：①「连接」页按 DeepSeek 示例填 Endpoint/Model ② Secrets 填 api-key ③「探测」授权网络。详见本页「显示上手说明」。打字停顿出灰字，Tab 接受，Esc 取消；Alt+P 立即请求。",
+      "default": true,
+      "group": "开关"
+    }
+  }
+}

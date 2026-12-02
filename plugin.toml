@@ -1,0 +1,114 @@
+id = "acme.fast-tab"
+name = "FastTAB"
+version = "0.1.0"
+description = "FIM 灰色幽灵行内补全：打字出灰字，Tab 接受，Esc 取消；Alt+P 立即请求。设置页引导自行填写 Endpoint / Model / API Key。"
+authors = ["fastTABforOPENIDEA"]
+license = "Apache-2.0"
+change-notes = "0.1.0 - FIM-only：无厂商预设；用户在设置页自行配置 Endpoint、Model 与 Secrets 中的 API Key。"
+categories = ["ai"]
+# Host plugin API, not the Rust SDK release version. fetch_stream/SSE requires API 1.19.
+engines.openidea = "^1.19"
+wasm = "dist/plugin.wasm"
+# Provider also loads on first inline-completion call; on-language keeps the instance warm while editing.
+activation = ["on-command:*", "on-language:*"]
+
+[capabilities]
+required = ["storage", "editor.read", "editor.write"]
+optional = ["net:localhost", "net:api.deepseek.com", "net:ask", "secrets", "ide.commands"]
+
+[capabilities.reasons]
+"net:localhost" = "连接本机 FIM 服务（如 Ollama）。"
+"net:api.deepseek.com" = "按引导填写 DeepSeek FIM（/beta）时访问官方补全接口。"
+"net:ask" = "探测或补全时请求你填写的其它 Endpoint 主机。"
+"secrets" = "用系统钥匙串保存 API Key；插件代码读不到明文。"
+"ide.commands" = "Alt+P 时唤起宿主灰色幽灵提示。"
+
+[contributes.settings]
+title = "FastTAB"
+
+[[contributes.settings.pages]]
+id = "setup"
+title = "快速上手"
+schema = "settings-setup.json"
+
+[[contributes.settings.pages.actions]]
+title = "探测当前 Endpoint（授权网络）"
+command = "probe"
+
+[[contributes.settings.pages.actions]]
+title = "打开 Secrets / 权限（填 API Key）"
+command = "open-api-key"
+
+[[contributes.settings.pages.actions]]
+title = "显示上手说明"
+command = "guide"
+
+[[contributes.settings.pages]]
+id = "connection"
+title = "连接"
+schema = "settings-connection.json"
+
+[[contributes.settings.pages]]
+id = "advanced"
+title = "高级"
+schema = "settings-advanced.json"
+
+[[contributes.providers]]
+kinds = ["inline-completion"]
+languages = ["*"]
+
+[[contributes.secrets]]
+name = "api-key"
+label = "API Key"
+description = "Bearer 令牌（如 DeepSeek API Key）。在 Settings › Plugins › FastTAB 的 Secrets 里填写；不要写进 Endpoint、Model、普通设置或任何文件。本机无鉴权服务可留空。"
+
+[[contributes.commands]]
+id = "guide"
+title = "FastTAB: 上手说明（怎么填 API）"
+category = "FastTAB"
+
+[[contributes.commands]]
+id = "open-api-key"
+title = "FastTAB: 打开 Secrets / 权限页"
+category = "FastTAB"
+
+[[contributes.commands]]
+id = "open-setup"
+title = "FastTAB: 打开快速上手设置"
+category = "FastTAB"
+
+[[contributes.commands]]
+id = "trigger"
+title = "FastTAB: Show Grey Completion (Tab to Accept)"
+category = "FastTAB"
+when = "editorFocus"
+
+[[contributes.commands]]
+id = "toggle"
+title = "FastTAB: Enable / Disable"
+category = "FastTAB"
+
+[[contributes.commands]]
+id = "set-endpoint"
+title = "FastTAB: Set Endpoint URL"
+category = "FastTAB"
+
+[[contributes.commands]]
+id = "set-model"
+title = "FastTAB: Set Model"
+category = "FastTAB"
+
+[[contributes.commands]]
+id = "use-settings"
+title = "FastTAB: Use Settings (Clear Command Overrides)"
+category = "FastTAB"
+
+[[contributes.commands]]
+id = "probe"
+title = "FastTAB: Probe Current Endpoint"
+category = "FastTAB"
+
+[[contributes.keymaps]]
+command = "trigger"
+key = "Alt+P"
+mac = "Alt+P"

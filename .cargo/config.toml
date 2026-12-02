@@ -1,0 +1,4 @@
+# Host builds use the GNU toolchain (no Visual Studio required).
+# Ensure MinGW `gcc` is on PATH (WinLibs / LLVM-MinGW).
+[build]
+target = "x86_64-pc-windows-gnu"

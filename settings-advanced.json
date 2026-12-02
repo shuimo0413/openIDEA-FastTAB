@@ -1,0 +1,31 @@
+{
+  "properties": {
+    "auto_timeout_ms": {
+      "type": "integer",
+      "title": "自动补全超时（毫秒）",
+      "description": "打字触发的灰色提示等待上限。默认 5000；模型慢可调高。范围 1000–30000。",
+      "minimum": 1000,
+      "maximum": 30000,
+      "default": 5000,
+      "group": "超时与停顿"
+    },
+    "manual_timeout_ms": {
+      "type": "integer",
+      "title": "Alt+P 超时（毫秒）",
+      "description": "手动触发等待上限。默认 12000。范围 1000–59000。",
+      "minimum": 1000,
+      "maximum": 59000,
+      "default": 12000,
+      "group": "超时与停顿"
+    },
+    "debounce_ms": {
+      "type": "integer",
+      "title": "打字停顿后再请求（毫秒）",
+      "description": "停顿多久才发自动补全。默认 750；设 0 则立刻请求。Alt+P 不受此限制。范围 0–2000。",
+      "minimum": 0,
+      "maximum": 2000,
+      "default": 750,
+      "group": "超时与停顿"
+    }
+  }
+}

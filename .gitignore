@@ -1,0 +1,6 @@
+/target/
+.DS_Store
+keys.md
+*.key
+.env
+other/*

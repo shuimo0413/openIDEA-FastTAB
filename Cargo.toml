@@ -1,0 +1,24 @@
+[package]
+name = "openidea-plugin-fast-tab"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# A plugin builds on its own (target wasm32-wasip2), outside any IDE workspace.
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# API 1.19: host::fetch_stream + SSE. Pin rev until a tagged release ships 1.19.
+openidea-plugin = { git = "https://github.com/l0ng-ai/openidea", rev = "3d3ed6e1206382a79d892aa26083ced0b4e290d8" }
+serde_json = "1"
+url = "2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+codegen-units = 1
+panic = "abort"

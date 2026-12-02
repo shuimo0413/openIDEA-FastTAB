@@ -1,0 +1,18 @@
+{
+  "properties": {
+    "endpoint": {
+      "type": "string",
+      "title": "API 地址（Endpoint）",
+      "description": "FIM Completions 基址，不要把 API Key 写进 URL。DeepSeek FIM：https://api.deepseek.com/beta（必须 /beta，不是 /v1）。本机 Ollama 示例：http://localhost:11434。远程须 HTTPS；仅本机可用 HTTP。填完后点「探测」批准网络。",
+      "default": "",
+      "group": "API 连接"
+    },
+    "model": {
+      "type": "string",
+      "title": "模型 ID（Model）",
+      "description": "服务商精确模型名（必填）。DeepSeek FIM 常用 deepseek-flash；也可用「探测」查看 /models 列表后照抄。",
+      "default": "",
+      "group": "API 连接"
+    }
+  }
+}
