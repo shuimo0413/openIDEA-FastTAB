@@ -55,6 +55,17 @@
 - 输出上限：自动 **192** / Alt+P **256** tokens；去重叠 / 散文 / 回声
 - 超时默认：自动 **5s**，Alt+P **12s**；停顿默认 **750ms**（高级页可调）
 
+## 权限说明（Capabilities）
+
+| Capability | 为何需要 |
+| --- | --- |
+| `storage` / `editor.read` / `editor.write` | 读写编辑器上下文并插入补全 |
+| `net:localhost` | 连接本机 FIM 服务（如 Ollama） |
+| `net:api.deepseek.com` | 使用 DeepSeek 官方 FIM（`/beta`） |
+| `net:ask` | 探测/补全时访问你在设置里填写的其它 Endpoint |
+| `secrets` | 用系统钥匙串保存 API Key（插件读不到明文） |
+| `ide.commands` | Alt+P 时唤起宿主灰色幽灵提示 |
+
 ## 构建
 
 需要 Rust、`wasm32-wasip2`。可选安装 `openidea-plugin` CLI。
@@ -66,3 +77,5 @@
 ```
 
 安装：OpenIDEA Settings › Plugins › Install Plugin from Disk（选本插件目录），或 link 后 Reload。
+
+发布到官方插件商店（[openidea-plugins](https://github.com/l0ng-ai/openidea-plugins)）见 `marketplace/README.md`。

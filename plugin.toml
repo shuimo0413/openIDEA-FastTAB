@@ -1,9 +1,10 @@
-id = "acme.fast-tab"
+id = "shuimo0413.fast-tab"
 name = "FastTAB"
 version = "0.1.0"
 description = "FIM 灰色幽灵行内补全：打字出灰字，Tab 接受，Esc 取消；Alt+P 立即请求。设置页引导自行填写 Endpoint / Model / API Key。"
-authors = ["fastTABforOPENIDEA"]
-license = "Apache-2.0"
+authors = ["shuimo0413"]
+homepage = "https://github.com/shuimo0413/openIDEA-FastTAB"
+license = "MIT"
 change-notes = "0.1.0 - FIM-only：无厂商预设；用户在设置页自行配置 Endpoint、Model 与 Secrets 中的 API Key。"
 categories = ["ai"]
 icon = "icon.svg"

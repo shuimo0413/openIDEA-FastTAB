@@ -1,0 +1,86 @@
+# Build + sign FastTAB on Linux (Windows has no openidea-plugin binary).
+# Required repo secrets:
+#   OPENIDEA_PUBLISHER_KEY  — contents of ~/.openidea/shuimo0413.key (private key file)
+#
+# Trigger: push tag v0.1.0  OR  workflow_dispatch with tag input.
+
+name: Release oiplugin
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v0.1.0)"
+        required: true
+        default: "v0.1.0"
+
+permissions:
+  contents: write
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust (wasm32-wasip2)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-wasip2
+
+      - name: Build plugin.wasm
+        run: |
+          cargo test --locked
+          cargo build --release --target wasm32-wasip2 --locked
+          mkdir -p dist
+          cp target/wasm32-wasip2/release/*.wasm dist/plugin.wasm
+
+      - name: Install openidea-plugin (Linux)
+        run: |
+          VER=v0.1.56
+          curl -fsSL -o openidea-plugin.gz \
+            "https://github.com/l0ng-ai/openidea/releases/download/${VER}/openidea-plugin-linux-x86_64.gz"
+          gunzip -c openidea-plugin.gz > openidea-plugin
+          chmod +x openidea-plugin
+          ./openidea-plugin --version
+
+      - name: Pack and sign
+        env:
+          OPENIDEA_PUBLISHER_KEY: ${{ secrets.OPENIDEA_PUBLISHER_KEY }}
+        run: |
+          test -n "$OPENIDEA_PUBLISHER_KEY" || { echo "Missing secret OPENIDEA_PUBLISHER_KEY"; exit 1; }
+          printf '%s\n' "$OPENIDEA_PUBLISHER_KEY" > publisher.key
+          chmod 600 publisher.key
+          ./openidea-plugin check .
+          ./openidea-plugin pack . --key publisher.key --publisher shuimo0413
+          rm -f publisher.key
+          ls -la *.oiplugin
+          sha256sum *.oiplugin | tee sha256.txt
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          PKG=$(ls *.oiplugin | head -n1)
+          gh release create "$TAG" "$PKG" \
+            --title "FastTAB $TAG" \
+            --notes "$(cat <<EOF
+          ## FastTAB $TAG
+
+          Signed package for OpenIDEA marketplace.
+
+          \`\`\`
+          $(cat sha256.txt)
+          \`\`\`
+
+          After this release is public, open a PR to
+          [l0ng-ai/openidea-plugins](https://github.com/l0ng-ai/openidea-plugins)
+          with \`marketplace/publishers/shuimo0413.toml\` and
+          \`marketplace/plugins/shuimo0413.fast-tab.toml\` (fill public key + sha256).
+          EOF
+          )" \
+            --latest

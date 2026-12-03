@@ -2,5 +2,8 @@
 .DS_Store
 keys.md
 *.key
+*.oiplugin
 .env
 other/*
+marketplace/*.key
+marketplace/public-key.txt
